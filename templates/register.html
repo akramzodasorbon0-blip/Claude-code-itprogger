@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация — Книжный блог{% endblock %}
+
+{% block content %}
+<div class="form-card form-card-narrow">
+  <h1>Регистрация</h1>
+  <p class="hero-sub">Создайте аккаунт, чтобы пользоваться личным кабинетом.</p>
+
+  {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+
+  <form method="post" action="/register" class="form">
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <label class="field">
+      <span>Электронная почта</span>
+      <input type="email" name="email" required maxlength="254" autocomplete="email" value="{{ email }}">
+    </label>
+
+    <label class="field">
+      <span>Пароль</span>
+      <input type="password" name="password" required minlength="{{ min_length }}" autocomplete="new-password">
+      <small class="muted">Не меньше {{ min_length }} символов.</small>
+    </label>
+
+    <label class="field">
+      <span>Повторите пароль</span>
+      <input type="password" name="password_confirm" required minlength="{{ min_length }}" autocomplete="new-password">
+    </label>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+    </div>
+  </form>
+
+  <p class="form-footer muted">Уже есть аккаунт? <a href="/login{% if next %}?next={{ next|urlencode }}{% endif %}">Войти</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Личный кабинет — Книжный блог{% endblock %}
+
+{% block content %}
+<div class="form-card form-card-narrow">
+  <h1>Личный кабинет</h1>
+
+  {% if success %}<div class="alert alert-success">{{ success }}</div>{% endif %}
+  {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+
+  <dl class="account-info">
+    <div>
+      <dt>Почта</dt>
+      <dd>{{ user.email }}</dd>
+    </div>
+    <div>
+      <dt>Дата регистрации</dt>
+      <dd>{{ user.created_at[:10] }}</dd>
+    </div>
+  </dl>
+
+  <h2 class="account-subtitle">Сменить почту</h2>
+  <form method="post" action="/account/email" class="form">
+    <label class="field">
+      <span>Новая почта</span>
+      <input type="email" name="new_email" required maxlength="254" autocomplete="email" value="{{ new_email }}">
+    </label>
+
+    <label class="field">
+      <span>Текущий пароль</span>
+      <input type="password" name="password" required autocomplete="current-password">
+    </label>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary">Сохранить почту</button>
+    </div>
+  </form>
+
+  <form method="post" action="/logout" class="logout-form">
+    <button type="submit" class="btn btn-danger">Выйти</button>
+  </form>
+</div>
+{% endblock %}

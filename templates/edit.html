@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}{{ "Редактирование" if book else "Новая книга" }} — Книжный блог{% endblock %}
+
+{% block content %}
+<a href="{{ '/books/%d' % book.id if book else '/' }}" class="back">← Назад</a>
+
+<div class="form-card">
+  <h1>{{ "Редактирование книги" if book else "Новая книга" }}</h1>
+  <p class="hero-sub">{{ "Измените информацию и сохраните." if book else "Заполните информацию о книге." }}</p>
+
+  {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+
+  {# Значения полей: введённые пользователем (после ошибки) или из книги #}
+  {% set f = form or book %}
+  <form method="post" action="{{ '/books/%d/edit' % book.id if book else '/books/new' }}" class="form">
+    <label class="field">
+      <span>Название *</span>
+      <input type="text" name="title" required maxlength="200" value="{{ f.title if f else '' }}">
+    </label>
+
+    <label class="field">
+      <span>Автор *</span>
+      <input type="text" name="author" required maxlength="200" value="{{ f.author if f else '' }}">
+    </label>
+
+    <div class="field-row">
+      <label class="field">
+        <span>Год издания</span>
+        <input type="number" name="year" min="0" max="2100" value="{{ f.year if f and f.year else '' }}">
+      </label>
+      <label class="field">
+        <span>Жанр</span>
+        <input type="text" name="genre" maxlength="100" value="{{ f.genre if f and f.genre else '' }}">
+      </label>
+    </div>
+
+    <label class="field">
+      <span>Описание / отзыв</span>
+      <textarea name="description" rows="8">{{ f.description if f and f.description else '' }}</textarea>
+    </label>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary">{{ "Сохранить изменения" if book else "Добавить книгу" }}</button>
+      <a href="{{ '/books/%d' % book.id if book else '/' }}" class="btn btn-ghost">Отмена</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Книжный блог{% endblock %}</title>
+  <meta name="description" content="{% block description %}Книжная полка — заметки о прочитанных книгах: что запомнилось и почему стоит прочитать.{% endblock %}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">📚</span>
+        <span>Книжная полка</span>
+      </a>
+      <nav class="nav">
+        <a href="/" class="nav-link">Все книги</a>
+        <a href="/about" class="nav-link">О компании</a>
+        {% if current_user %}
+        <a href="/account" class="nav-link">Личный кабинет</a>
+        {% else %}
+        <a href="/login" class="nav-link">Войти</a>
+        {% endif %}
+        <a href="/books/new" class="btn btn-primary btn-sm" aria-label="Добавить книгу">+ Добавить<span class="hide-narrow"> книгу</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav class="footer-nav">
+        <a href="/">Все книги</a>
+        <a href="/about">О компании</a>
+        <a href="/books/new">Добавить книгу</a>
+        {% if current_user %}
+        <a href="/account">Личный кабинет</a>
+        {% else %}
+        <a href="/login">Вход</a>
+        <a href="/register">Регистрация</a>
+        {% endif %}
+      </nav>
+      <div>Книжная полка · FastAPI + SQLite</div>
+    </div>
+  </footer>
+</body>
+</html>

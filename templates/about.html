@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}О компании — Книжный блог{% endblock %}
+
+{% block content %}
+<section class="about-hero">
+  <span class="tag">О компании</span>
+  <h1>Мы помогаем находить книги, которые стоит прочитать</h1>
+  <p class="hero-sub">
+    «Книжная полка» — это блог о прочитанном. Мы делимся честными впечатлениями о книгах,
+    чтобы вам было проще выбрать следующую.
+  </p>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <div class="stat-value">{{ stats.books }}</div>
+    <div class="stat-label">книг на полке</div>
+  </div>
+  <div class="stat">
+    <div class="stat-value">{{ stats.authors }}</div>
+    <div class="stat-label">авторов</div>
+  </div>
+  <div class="stat">
+    <div class="stat-value">{{ stats.genres }}</div>
+    <div class="stat-label">жанров</div>
+  </div>
+</section>
+
+<section class="about-section">
+  <h2>Наши ценности</h2>
+  <div class="values">
+    <div class="value">
+      <div class="value-icon">📖</div>
+      <h3>Честность</h3>
+      <p>Пишем только о книгах, которые прочитали сами, — без рекламы и заказных отзывов.</p>
+    </div>
+    <div class="value">
+      <div class="value-icon">🌍</div>
+      <h3>Разнообразие</h3>
+      <p>Классика и новинки, проза и фантастика, отечественные и зарубежные авторы.</p>
+    </div>
+    <div class="value">
+      <div class="value-icon">💬</div>
+      <h3>Простота</h3>
+      <p>Коротко и по делу: о чём книга и почему её стоит взять в руки.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about-section about-contact">
+  <div>
+    <h2>Свяжитесь с нами</h2>
+    <p class="muted">Есть вопрос или хотите предложить книгу для обзора? Напишите нам.</p>
+  </div>
+  <dl class="contacts">
+    <div><dt>Email</dt><dd>hello@example.com</dd></div>
+    <div><dt>Телефон</dt><dd>+7 (000) 000-00-00</dd></div>
+    <div><dt>Адрес</dt><dd>г. Москва, ул. Примерная, 1</dd></div>
+  </dl>
+</section>
+{% endblock %}

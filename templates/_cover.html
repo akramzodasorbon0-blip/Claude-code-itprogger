@@ -1,0 +1,8 @@
+{# Обложка-заглушка: цвет зависит от id книги #}
+<div class="cover cover-{{ book.id % 6 }} {{ size|default('') }}">
+  <div class="cover-spine"></div>
+  <div class="cover-text">
+    <div class="cover-title">{{ book.title }}</div>
+    <div class="cover-author">{{ book.author }}</div>
+  </div>
+</div>

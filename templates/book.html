@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}{{ book.title }} — Книжный блог{% endblock %}
+
+{% block description %}{{ book.title }} — {{ book.author }}.{% if book.description %} {{ book.description|truncate(150) }}{% endif %}{% endblock %}
+
+{% block content %}
+<a href="/" class="back">← Все книги</a>
+
+<article class="book">
+  <div class="book-cover">
+    {% with size="cover-lg" %}{% include "_cover.html" %}{% endwith %}
+  </div>
+
+  <div class="book-info">
+    {% if book.genre %}<span class="tag">{{ book.genre }}</span>{% endif %}
+    <h1 class="book-title">{{ book.title }}</h1>
+    <p class="book-author">{{ book.author }}</p>
+
+    <dl class="facts">
+      <div><dt>Год</dt><dd>{{ book.year or "—" }}</dd></div>
+      <div><dt>Жанр</dt><dd>{{ book.genre or "—" }}</dd></div>
+      <div><dt>Добавлено</dt><dd>{{ book.created_at[:10] }}</dd></div>
+    </dl>
+
+    <div class="book-description">
+      {% if book.description %}
+        {% for para in book.description.split('\n') if para.strip() %}
+          <p>{{ para }}</p>
+        {% endfor %}
+      {% else %}
+        <p class="muted">Описания пока нет.</p>
+      {% endif %}
+    </div>
+
+    {% if current_user %}
+    <div class="actions">
+      <a href="/books/{{ book.id }}/edit" class="btn btn-primary">✎ Редактировать</a>
+      <form method="post" action="/books/{{ book.id }}/delete"
+            onsubmit='return confirm({{ ("Удалить книгу «" ~ book.title ~ "»?")|tojson }});'>
+        <button type="submit" class="btn btn-danger">Удалить</button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}
